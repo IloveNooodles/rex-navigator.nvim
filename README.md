@@ -13,7 +13,7 @@ It uses two small pieces:
 
 ```lua
 {
-  "IloveNoodles/rex-navigator.nvim",
+  "IloveNooodles/rex-navigator.nvim",
   opts = {},
 }
 ```
