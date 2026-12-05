@@ -13,7 +13,7 @@ It uses two small pieces:
 
 ```lua
 {
-  dir = "/Users/gawrgare/project/rex-navigator.nvim",
+  "IloveNoodles/rex-navigator.nvim",
   opts = {},
 }
 ```
@@ -32,7 +32,8 @@ opts = {
 ### Rex (`~/.config/rex/init.lua`)
 
 ```lua
-local ok, nav = pcall(dofile, "/Users/gawrgare/project/rex-navigator.nvim/rex/rex-navigator.lua")
+local path = (os.getenv("HOME") or "") .. "/.local/share/nvim/lazy/rex-navigator.nvim/rex/rex-navigator.lua"
+local ok, nav = pcall(dofile, path)
 if ok and type(nav) == "table" and nav.setup then
   nav.setup()
 end
