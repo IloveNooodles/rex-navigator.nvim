@@ -1,6 +1,8 @@
 # rex-navigator.nvim
 
-Move between Neovim splits and [Rex](https://www.superlogical.com/rex) panes with `<C-h/j/k/l>`.
+https://github.com/user-attachments/assets/f557cddf-d83a-4c94-aca5-d465393fa973
+
+Move between Neovim splits and [Rex](https://www.superlogical.com/rex) panes with `<C-h/j/k/l>`. Inspired by vim-tmux-navigator
 
 It uses two small pieces:
 
