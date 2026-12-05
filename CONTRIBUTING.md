@@ -17,9 +17,11 @@ Issues and pull requests are welcome.
 There is no build step. Before opening a PR:
 
 ```sh
-luac -p rex/rex-navigator.lua
-nvim --headless -u NONE "+lua dofile('lua/rex-navigator/init.lua')" +q
+sh tests/run.sh
 ```
+
+That runs both halves under Neovim with the Rex runtime stubbed (no Rex needed).
+Add or update a test for any behavior change.
 
 Then test by hand inside Rex: open Neovim next to a shell pane and confirm
 `<C-h/j/k/l>` crosses both directions.
