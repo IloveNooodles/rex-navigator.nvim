@@ -9,6 +9,7 @@
 ## Checklist
 
 - [ ] Both halves considered (`lua/rex-navigator/init.lua` and `rex/rex-navigator.lua`)
+- [ ] `stylua --check .` and `selene .` pass
 - [ ] `sh tests/run.sh` passes
 - [ ] Behavior change covered by a test
 - [ ] Tested by hand in Rex: `<C-h/j/k/l>` crosses nvim ↔ Rex in both directions

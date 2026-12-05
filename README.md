@@ -57,6 +57,16 @@ Reload Rex config (`rex config reload`) and restart Neovim.
 - Active only inside Rex (`$REX_BLOCK` set); outside Rex it does nothing.
 - When moving from a Rex pane into Neovim, focus lands on the last active Neovim window.
 
+## Development
+
+```sh
+stylua .        # format
+selene .        # lint
+sh tests/run.sh # tests (Neovim only, Rex runtime stubbed)
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). CI runs all three.
+
 ## License
 
 MIT

@@ -17,10 +17,14 @@ Issues and pull requests are welcome.
 There is no build step. Before opening a PR:
 
 ```sh
-sh tests/run.sh
+stylua .            # format
+selene .            # lint (config in selene.toml + vim.yml)
+sh tests/run.sh     # tests, both halves, Rex runtime stubbed
 ```
 
-That runs both halves under Neovim with the Rex runtime stubbed (no Rex needed).
+`brew install stylua selene` or `cargo install stylua selene` if you don't
+have them. CI runs the same three commands.
+
 Add or update a test for any behavior change.
 
 Then test by hand inside Rex: open Neovim next to a shell pane and confirm

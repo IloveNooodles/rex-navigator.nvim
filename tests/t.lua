@@ -9,7 +9,7 @@ function t.test(name, fn)
   t.count = t.count + 1
   if not ok then
     t.failures = t.failures + 1
-    io.stderr:write(("FAIL %s\n  %s\n"):format(name, tostring(err)))
+    io.write(("FAIL %s\n  %s\n"):format(name, tostring(err)))
   end
   current = nil
 end
@@ -23,7 +23,11 @@ end
 function t.eq(got, want, message)
   if got ~= want then
     error(
-      ("%sexpected %s, got %s"):format(message and (message .. ": ") or "", vim.inspect and vim.inspect(want) or tostring(want), vim.inspect and vim.inspect(got) or tostring(got)),
+      ("%sexpected %s, got %s"):format(
+        message and (message .. ": ") or "",
+        vim.inspect and vim.inspect(want) or tostring(want),
+        vim.inspect and vim.inspect(got) or tostring(got)
+      ),
       2
     )
   end
@@ -31,7 +35,7 @@ end
 
 function t.run()
   if t.failures > 0 then
-    io.stderr:write(("%d of %d tests failed\n"):format(t.failures, t.count))
+    io.write(("%d of %d tests failed\n"):format(t.failures, t.count))
     return false
   end
   print(("%d tests passed"):format(t.count))

@@ -4,8 +4,8 @@ local src = debug.getinfo(1, "S").source:sub(2)
 local root = src:match("^(.*)/tests/") or "."
 package.path = root .. "/lua/?.lua;" .. root .. "/lua/?/init.lua;" .. root .. "/tests/?.lua;" .. package.path
 
-local t = require("t")
 local nav = require("rex-navigator")
+local t = require("t")
 
 local function sorted_by(axis)
   local wins = vim.api.nvim_tabpage_list_wins(0)
@@ -31,7 +31,9 @@ end
 
 local function spy()
   local got = {}
-  return got, function(direction) got[#got + 1] = direction end
+  return got, function(direction)
+    got[#got + 1] = direction
+  end
 end
 
 t.test("moves between columns without handing off", function()
@@ -115,4 +117,6 @@ t.test("rejects unknown directions", function()
 end)
 
 vim.env.REX_BLOCK = nil
-if not t.run() then error("nvim tests failed") end
+if not t.run() then
+  error("nvim tests failed")
+end

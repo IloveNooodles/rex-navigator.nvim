@@ -17,8 +17,12 @@ local function fresh()
   }
   rex = {
     log = function() end,
-    bind = function(key, fn) calls[#calls + 1] = { kind = "bind", key = key, fn = fn } end,
-    action = function(spec) calls[#calls + 1] = { kind = "action", spec = spec } end,
+    bind = function(key, fn)
+      calls[#calls + 1] = { kind = "bind", key = key, fn = fn }
+    end,
+    action = function(spec)
+      calls[#calls + 1] = { kind = "action", spec = spec }
+    end,
     block = {
       call = function(terminal, method)
         if terminal ~= "com.superlogical.terminal" or method ~= "process" then
@@ -51,7 +55,9 @@ local ctx = { session_id = "s1", block_id = "block:src" }
 
 local function last(kind, calls)
   for i = #calls, 1, -1 do
-    if calls[i].kind == kind then return calls[i] end
+    if calls[i].kind == kind then
+      return calls[i]
+    end
   end
 end
 
@@ -99,7 +105,14 @@ end)
 
 t.test("honors a custom is_nvim adapter", function()
   local M, calls = fresh()
-  t.eq(M.navigate(ctx, "l", { is_nvim = function() return true end }), false)
+  t.eq(
+    M.navigate(ctx, "l", {
+      is_nvim = function()
+        return true
+      end,
+    }),
+    false
+  )
   t.eq(last("focus", calls), nil)
 end)
 
@@ -108,7 +121,9 @@ t.test("setup binds the four keys", function()
   M.setup()
   local keys = {}
   for _, c in ipairs(calls) do
-    if c.kind == "bind" then keys[c.key] = true end
+    if c.kind == "bind" then
+      keys[c.key] = true
+    end
   end
   t.eq(keys["ctrl+h"], true)
   t.eq(keys["ctrl+j"], true)
@@ -122,7 +137,9 @@ t.test("setup registers the handoff action once", function()
   M.setup()
   local n = 0
   for _, c in ipairs(calls) do
-    if c.kind == "action" then n = n + 1 end
+    if c.kind == "action" then
+      n = n + 1
+    end
   end
   t.eq(n, 1)
 end)
@@ -133,7 +150,9 @@ t.test("bound key moves focus through the Rex API", function()
   M.setup()
   local bound
   for _, c in ipairs(calls) do
-    if c.kind == "bind" and c.key == "ctrl+l" then bound = c.fn end
+    if c.kind == "bind" and c.key == "ctrl+l" then
+      bound = c.fn
+    end
   end
   t.ok(bound, "ctrl+l should be bound")
   t.eq(bound(ctx), true)
@@ -175,4 +194,6 @@ t.test("handoff action requires a direction", function()
   t.eq(last("focus", calls), nil)
 end)
 
-if not t.run() then error("rex tests failed") end
+if not t.run() then
+  error("rex tests failed")
+end
